@@ -1,27 +1,22 @@
 {
   "name": "decants",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "mysql2": "^3.26.1",
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "three": "^0.187.0"
+    "dev": "concurrently -k -n backend,frontend \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm run start:dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
-    "typescript": "^5"
+    "@nestjs/cli": "^11.0.24",
+    "concurrently": "^9.2.1"
+  },
+  "overrides": {
+    "glob": "14.0.6"
   }
 }
